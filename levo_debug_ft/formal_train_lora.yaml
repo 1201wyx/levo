@@ -1,0 +1,37 @@
+project_root: /root/autodl-tmp/SongGeneration
+config_path: /root/autodl-tmp/SongGeneration/songgeneration_base/config.yaml
+checkpoint_path: /root/autodl-tmp/SongGeneration/songgeneration_base/model.pt
+train_jsonl: /root/autodl-tmp/SongGeneration/debug_ft/train_debug.jsonl
+val_jsonl: /root/autodl-tmp/SongGeneration/debug_ft/val_debug.jsonl
+output_dir: /root/autodl-tmp/SongGeneration/formal_ft/outputs
+sample_rate: 48000
+batch_size: 1
+epochs: 1
+max_steps: 2
+eval_every_steps: 1
+save_every_steps: 1
+lr: 2.0e-5
+weight_decay: 0.01
+grad_clip_norm: 0.5
+prompt_seconds: 5
+max_code_len: 160
+device: cuda
+mixed_precision: fp16
+log_jsonl: /root/autodl-tmp/SongGeneration/formal_ft/outputs/train_log.jsonl
+resume_adapter_dir: null
+train_mode: sft
+dpo_train_jsonl: null
+dpo_val_jsonl: null
+dpo_beta: 0.1
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+  tune_transformer1: true
+  tune_transformer2: true
+code_strategy: repeat

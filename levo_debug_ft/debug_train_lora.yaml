@@ -1,0 +1,27 @@
+project_root: /root/autodl-tmp/SongGeneration
+config_path: /root/autodl-tmp/SongGeneration/songgeneration_base/config.yaml
+checkpoint_path: /root/autodl-tmp/SongGeneration/songgeneration_base/model.pt
+train_jsonl: /root/autodl-tmp/SongGeneration/debug_ft/train_debug.jsonl
+output_dir: /root/autodl-tmp/SongGeneration/debug_ft/outputs
+sample_rate: 48000
+batch_size: 1
+epochs: 1
+max_steps: 1
+lr: 5.0e-5
+weight_decay: 0.01
+grad_clip_norm: 1.0
+prompt_seconds: 10
+device: cuda
+use_bf16: false
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+  tune_transformer1: true
+  tune_transformer2: true
+code_strategy: repeat

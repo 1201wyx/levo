@@ -1,0 +1,71 @@
+.env
+**/.env
+*.env
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# Node / frontend
+node_modules/
+dist/
+build/
+frontend/node_modules/
+frontend/dist/
+
+# Runtime logs
+*.log
+backend.log
+*.pid
+
+# Local databases and generated media
+*.db
+*.sqlite
+*.sqlite3
+backend/music_gen.db
+backend/generated_files/
+
+# Generated backups / archives / thesis files
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+thesis_*.zip
+毕设*.zip
+毕设第三版/
+答辩前项目测试表_填写内容.txt
+
+# Large model/checkpoint/audio artifacts
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.trash/
+
+# Optional local/debug files
+reademe.txt
+backend/debug_code.txt
+backend/dpo_emotion_feedback.jsonl
+
